@@ -31,29 +31,12 @@ def clean_text(text):
     return text.strip()
 
 
+
 def discover_category():
-    soup = get_soup(BASE)
-
-    # 从首页导航及栏目链接中寻找「兩岸」栏目
-    candidates = []
-    for a in soup.find_all("a", href=True):
-        label = clean_text(a.get_text(" ", strip=True))
-        href = urljoin(BASE, a["href"])
-
-        if "兩岸" in label or "两岸" in label:
-            if urlparse(href).netloc.endswith("storm.mg"):
-                candidates.append(href)
-
-    # 优先选择栏目页面，避免选中专题或文章链接
-    for url in candidates:
-        if "/category/" in url or "/categories/" in url:
-            return url
-
-    if candidates:
-        return candidates[0]
-
-    raise RuntimeError("首页暂时找不到「两岸」栏目链接，请检查网站结构")
-
+    # 固定使用风传媒「两岸」栏目
+    category_url = "https://www.storm.mg/channel/11/"
+    print("固定读取风传媒两岸栏目:", category_url)
+    return category_url
 
 def get_article_links(category_url):
     soup = get_soup(category_url)
